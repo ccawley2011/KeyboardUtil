@@ -1,0 +1,4 @@
+.DS_Store
+modhdr.h
+*.o
+*,ffa

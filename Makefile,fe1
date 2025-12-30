@@ -1,0 +1,43 @@
+# Project:   KbdUtil
+
+
+# Toolflags:
+CCflags = -c -depend !Depend -IC:,OSLib: -throwback -Ospace -zM
+Linkflags = -m -o $@
+ObjAsmflags = -throwback -NoCache -depend !Depend
+CMHGflags = -throwback -p
+ModSqzflags =
+
+
+# Final targets:
+@.KbdUtil:   @.o.modhdr @.o.module @.o.base @.o.resources
+        Link $(Linkflags) @.o.modhdr @.o.module @.o.base @.o.resources C:o.stubs OSLib:o.OSLib32
+        ModSqz $(ModSqzflags) $@
+
+
+# User-editable dependencies:
+
+# Static dependencies:
+o.module:	h.modhdr
+
+.c.o:
+        CC $(CCflags) -o $@ $<
+.s.o:
+        ObjAsm $(ObjAsmflags) -o $@ $<
+.cmhg.h .cmhg.o:
+        CMHG $(CMHGflags) @.cmhg.$* @.o.$* @.h.$*
+@.o.resources: Resources.Templates
+        ResGen Resources $@ \
+                Resources.Templates Resources.KbdUtil.Templates
+
+.INIT:
+        @CDir h
+        @CDir o
+
+clean:
+        X Delete KbdUtil
+        X Delete h.modhdr
+        X Wipe o FR~C~V
+
+
+# Dynamic dependencies:
